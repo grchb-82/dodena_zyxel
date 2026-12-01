@@ -1,0 +1,14 @@
+set_client_known:
+  name: Set WLAN client known
+  description: Classify an observed MAC address. This does not grant or revoke network access.
+  fields:
+    mac:
+      name: MAC address
+      required: true
+      selector:
+        text:
+    known:
+      name: Known
+      required: true
+      selector:
+        boolean:

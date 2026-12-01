@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zyxel Access Point hinzufügen",
+        "data": {
+          "host": "IP-Adresse / Host",
+          "port": "SSH-Port",
+          "username": "Benutzername",
+          "password": "Lokales Passwort",
+          "name": "Name des Access Points"
+        }
+      },
+      "confirm": {
+        "title": "SSH-Hostschlüssel prüfen",
+        "description": "Vergleiche diesen Fingerabdruck mit deiner vertrauenswürdigen SSH-Verbindung: {fingerprint}"
+      },
+      "reconfigure": {
+        "title": "AP-Verbindung ändern",
+        "description": "Der gespeicherte SSH-Hostschlüssel und die Seriennummer müssen unverändert sein.",
+        "data": {
+          "host": "IP-Adresse / Host",
+          "port": "SSH-Port",
+          "username": "Benutzername",
+          "password": "Lokales Passwort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung oder Geräteprüfung fehlgeschlagen",
+      "invalid_auth": "Anmeldedaten ungültig",
+      "wrong_device": "Seriennummer stimmt nicht überein"
+    },
+    "abort": {
+      "already_configured": "Access Point bereits eingerichtet",
+      "central_reconfigure": "Die Zentrale hat keine SSH-Verbindung."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Einstellungen",
+        "data": {
+          "poll_seconds": "Client- und Datenverkehrsabfrage (s)",
+          "system_seconds": "System- und Nebula-Abfrage (s)",
+          "ntp_seconds": "NTP-Abfrage (s)",
+          "away_seconds": "Abwesenheitsverzögerung (s)",
+          "weak_dbm": "Schwach unter (dBm)",
+          "weak_seconds": "Mindestdauer schwach (s)",
+          "roaming_days": "Roaming-Aufbewahrung (Tage)",
+          "roaming_limit": "Maximale Roaming-Ereignisse",
+          "auto_enable_trackers": "Neue Tracker standardmäßig aktivieren",
+          "dns_lookup": "Lokale DNS-Namensauflösung",
+          "new_client_events": "Ereignisse bei neuen WLAN-Geräten",
+          "dns_server": "Bevorzugter lokaler DNS-Server (optional)",
+          "dns_cache_seconds": "DNS-Cache (s)",
+          "dns_retry_seconds": "DNS-Wiederholung (s)",
+          "dns_filter_generic": "Generische Hostnamen filtern",
+          "client_traffic": "Client-Datenverkehr erfassen"
+        }
+      }
+    },
+    "error": {
+      "invalid_dns_server": "Lokale IP-Adresse eingeben oder leer lassen."
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh_names": {
+        "name": "Gerätenamen aktualisieren"
+      }
+    },
+    "sensor": {
+      "dns_success": {
+        "name": "DNS erfolgreich"
+      },
+      "dns_failed": {
+        "name": "DNS fehlgeschlagen"
+      },
+      "dns_no_ip": {
+        "name": "Geräte ohne IP-Adresse"
+      },
+      "dns_last_lookup": {
+        "name": "Letzte DNS-Abfrage"
+      }
+    }
+  }
+}

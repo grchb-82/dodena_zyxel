@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Zyxel access point",
+        "data": {
+          "host": "Host",
+          "port": "SSH port",
+          "username": "Username",
+          "password": "Local password",
+          "name": "Access point name"
+        }
+      },
+      "confirm": {
+        "title": "Verify SSH host key",
+        "description": "Compare this fingerprint with your trusted SSH connection before continuing: {fingerprint}"
+      },
+      "reconfigure": {
+        "title": "Reconfigure AP connection",
+        "description": "The saved SSH host key and serial number must match.",
+        "data": {
+          "host": "Host",
+          "port": "SSH port",
+          "username": "Username",
+          "password": "Local password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Connection or device validation failed",
+      "invalid_auth": "Invalid credentials",
+      "wrong_device": "Device serial does not match"
+    },
+    "abort": {
+      "already_configured": "Access point already configured",
+      "central_reconfigure": "The central entry has no SSH connection."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "data": {
+          "poll_seconds": "Client and traffic polling (s)",
+          "system_seconds": "System and Nebula polling (s)",
+          "ntp_seconds": "NTP polling (s)",
+          "away_seconds": "Away delay (s)",
+          "weak_dbm": "Weak below (dBm)",
+          "weak_seconds": "Weak duration (s)",
+          "roaming_days": "Roaming retention (days)",
+          "roaming_limit": "Maximum roaming events",
+          "auto_enable_trackers": "Enable new trackers by default",
+          "dns_lookup": "Local reverse DNS lookup",
+          "new_client_events": "Events for new WLAN clients",
+          "dns_server": "Preferred local DNS server (optional)",
+          "dns_cache_seconds": "DNS cache (s)",
+          "dns_retry_seconds": "DNS retry (s)",
+          "dns_filter_generic": "Filter generic hostnames",
+          "client_traffic": "Monitor client traffic"
+        }
+      }
+    },
+    "error": {
+      "invalid_dns_server": "Enter a local IP address or leave blank."
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh_names": {
+        "name": "Refresh device names"
+      }
+    },
+    "sensor": {
+      "dns_success": {
+        "name": "DNS successful"
+      },
+      "dns_failed": {
+        "name": "DNS failed"
+      },
+      "dns_no_ip": {
+        "name": "Devices without IP address"
+      },
+      "dns_last_lookup": {
+        "name": "Last DNS lookup"
+      }
+    }
+  }
+}
