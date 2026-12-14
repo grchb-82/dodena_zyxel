@@ -82,6 +82,27 @@
       },
       "dns_last_lookup": {
         "name": "Last DNS lookup"
+      },
+      "last_new_client": {
+        "name": "Last new WLAN device"
+      },
+      "last_new_client_time": {
+        "name": "First detected at"
+      },
+      "last_new_client_mac": {
+        "name": "Last new device MAC address"
+      },
+      "last_new_client_ip": {
+        "name": "Last new device IPv4 address"
+      },
+      "last_new_client_ap": {
+        "name": "Access point at first detection"
+      },
+      "new_clients_24h": {
+        "name": "New WLAN devices (24h)"
+      },
+      "new_clients_7d": {
+        "name": "New WLAN devices (7d)"
       }
     }
   }

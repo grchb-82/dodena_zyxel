@@ -213,6 +213,8 @@ class NameResolver:
             reconcile(hass, hub)
         except Exception:
             _LOGGER.exception('WLAN name registry synchronization failed')
+        from .client_discovery import refresh_names
+        refresh_names(hub)
         async_dispatcher_send(hass, DOMAIN + '_clients')
 
     async def _run(self, hass, hub, pending, config):

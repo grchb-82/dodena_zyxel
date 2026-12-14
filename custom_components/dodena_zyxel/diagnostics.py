@@ -5,7 +5,7 @@ from .settings import AP_FIELDS,CENTRAL_FIELDS,values
 async def async_get_config_entry_diagnostics(hass,entry):
     hub=hass.data.get(DOMAIN)
     central=bool(entry.data.get('central'))
-    data={'version':'0.2.4','central':central,'settings':values(entry.options,CENTRAL_FIELDS if central else AP_FIELDS)}
+    data={'version':'0.2.6','central':central,'settings':values(entry.options,CENTRAL_FIELDS if central else AP_FIELDS)}
     data["settings"].pop("dns_server", None)
     if hub is None: return data
     if central:

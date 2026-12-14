@@ -1,3 +1,10 @@
+## 0.2.6
+
+- Added persistent first-detection sensors with device name, timestamp, MAC address, initial IPv4 address and access point.
+- Added rolling 24-hour and 7-day discovery counts.
+- Excluded previously registered trackers from new-device detection even when missing from the saved inventory.
+- Updated the reported diagnostics version.
+
 ## 0.2.5
 
 - Marketplace-ready repository structure; dashboard assets bundled with integration and copied at startup.

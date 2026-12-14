@@ -21,9 +21,9 @@ class ClientHistory:
         from .storage_validation import inventory
         self.records, self.baseline = inventory(await self.store.async_load())
         self.samples = {}
-        if not self.baseline:
-            for mac in existing:
-                self.records.setdefault(mac, {'known': True, 'first_seen': None, 'last_seen': None})
+        # Registry entries are already known even if the inventory is incomplete.
+        for mac in existing:
+            self.records.setdefault(mac, {'known': True, 'first_seen': None, 'last_seen': None})
         self.save_later()
 
     def data(self):
@@ -57,6 +57,11 @@ class ClientHistory:
             if mac not in self.records:
                 self.records[mac] = {'known': not self.baseline, 'first_seen': stamp, 'last_seen': stamp}
                 if self.baseline:
+                    from .client_discovery import metadata
+                    first_sample = min(ap.sample for ap, _ in candidates)
+                    self.records[mac]['first_seen'] = (wall - timedelta(
+                        seconds=max(0, now-first_sample))).isoformat()
+                    self.records[mac]['discovery'] = metadata(candidates)
                     new.append(mac)
             else:
                 r = self.records[mac]
@@ -127,6 +132,8 @@ def publish(hass, hub, seen, now):
     if history is None:
         return
     new=history.observe(seen, hub.complete, now, datetime.now(timezone.utc))
+    from .client_discovery import refresh_names
+    refresh_names(hub)
     if not getattr(hub,"settings",{}).get("new_client_events",True):
         return
     for mac in new:

@@ -82,6 +82,27 @@
       },
       "dns_last_lookup": {
         "name": "Letzte DNS-Abfrage"
+      },
+      "last_new_client": {
+        "name": "Zuletzt neu erkanntes WLAN-Gerät"
+      },
+      "last_new_client_time": {
+        "name": "Zeitpunkt der erstmaligen Erkennung"
+      },
+      "last_new_client_mac": {
+        "name": "MAC-Adresse des neuen Geräts"
+      },
+      "last_new_client_ip": {
+        "name": "IPv4-Adresse des neuen Geräts"
+      },
+      "last_new_client_ap": {
+        "name": "Access Point bei Ersterkennung"
+      },
+      "new_clients_24h": {
+        "name": "Neue WLAN-Geräte (24 Stunden)"
+      },
+      "new_clients_7d": {
+        "name": "Neue WLAN-Geräte (7 Tage)"
       }
     }
   }

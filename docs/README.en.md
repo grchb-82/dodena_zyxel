@@ -4,3 +4,7 @@ Read-only local SSH monitoring for Zyxel NWA50AX access points in Nebula Base mo
 
 Repository: https://github.com/grchb-82/dodena_zyxel
 License: MIT.
+
+## New client discovery
+
+Seven central sensors report the latest newly observed MAC address, its name, first detection timestamp, initial IPv4 and access point, and rolling 24-hour and 7-day counts. Tracking starts with v0.2.6; existing inventory and registered trackers are excluded, as is the initial baseline. Reconnects and roaming are not new discoveries. Randomized MAC addresses can appear as new clients.

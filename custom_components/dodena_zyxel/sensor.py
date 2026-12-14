@@ -26,8 +26,10 @@ async def async_setup_entry(hass,entry,async_add_entities):
     hub=hass.data[DOMAIN]
     if entry.data.get('central'):
         from .name_diagnostics import sensors as name_sensors
+        from .client_discovery import sensors as discovery_sensors
         async_add_entities([NetworkSensor(hub,*s) for s in NETWORK_SPECS] +
-                           [CompactNetworkSensor(hub,*s) for s in NETWORK_SPECS if s[2] in FORMATTED_UNITS] + name_sensors(hub))
+                           [CompactNetworkSensor(hub,*s) for s in NETWORK_SPECS if s[2] in FORMATTED_UNITS] +
+                           name_sensors(hub) + discovery_sensors(hub))
         from .traffic_sensor import setup as setup_traffic_sensors
         await setup_traffic_sensors(hass,entry,async_add_entities)
     else:

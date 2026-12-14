@@ -1,4 +1,4 @@
-# DODENA Zyxel 0.2.5
+# DODENA Zyxel 0.2.6
 
 Lokale, lesende Multi-AP-Integration für Zyxel NWA50AX im Nebula-Base-Modus. Home Assistant Core 2026.11 oder neuer. Keine Cloud-API erforderlich. Keine offizielle Zyxel-Integration.
 
@@ -31,6 +31,10 @@ ap: Zyxel AP
 ## Manuelle Installation
 
 Den Ordner `custom_components/dodena_zyxel` vollständig nach `/config/custom_components/` kopieren. `ha core check` und Neustart. Dashboard-Dateien werden automatisch bereitgestellt. Keine zusätzlichen Abhängigkeiten für die Karten.
+
+## Neue WLAN-Geräte
+
+Sieben Sensoren in der Zentrale zeigen Name, Zeitpunkt, MAC, IPv4 und AP der letzten Ersterkennung sowie die Anzahl neuer MAC-Adressen in den letzten 24 Stunden und sieben Tagen. Die Erfassung beginnt mit v0.2.6. Bereits inventarisierte oder registrierte Tracker sowie Geräte der initialen vollständigen Bestandsaufnahme gelten nicht als neu. Alte Ersterkennungen werden nicht rückwirkend rekonstruiert. IP und AP bleiben die Werte zum Erkennungszeitpunkt; Namen können später ergänzt werden. Zufällige/private MAC-Adressen können als neue Geräte erscheinen. Die Werte sind für HA-Automationen verfügbar.
 
 ## Funktionen und Grenzen
 
