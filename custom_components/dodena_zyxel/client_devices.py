@@ -3,15 +3,16 @@ import logging
 from .const import DOMAIN
 from .network import tracker_mac
 from .name_resolver import label
+from .registry_access import device_entries, pairs
 
 _LOGGER = logging.getLogger(__name__)
 
 
 def client_identity(device):
     """Identify only an unambiguous MAC on a DODENA-owned device."""
-    macs = {mac for domain, value in device.identifiers
+    macs = {mac for domain, value in pairs(device.identifiers)
             if domain == DOMAIN and (mac := tracker_mac(value))}
-    macs.update(mac for kind, value in device.connections
+    macs.update(mac for kind, value in pairs(device.connections)
                 if kind == 'mac' and (mac := tracker_mac(value)))
     return next(iter(macs)) if len(macs) == 1 else None
 
@@ -23,7 +24,7 @@ def reconcile(hass, hub):
     entries = {e.entry_id for e in hass.config_entries.async_entries(DOMAIN)
                if not e.data.get('central')}
     by_mac = {}
-    for device in list(registry.devices.values()):
+    for device in list(device_entries(registry)):
         if device.config_entry_id not in entries:
             continue
         mac = client_identity(device)

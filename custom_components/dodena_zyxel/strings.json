@@ -103,6 +103,24 @@
       },
       "new_clients_7d": {
         "name": "New WLAN devices (7d)"
+      },
+      "ssh_status": {
+        "name": "SSH connection status"
+      },
+      "ssh_interruptions": {
+        "name": "SSH interruptions"
+      },
+      "ssh_reconnections": {
+        "name": "Successful SSH recoveries"
+      },
+      "ssh_last_success": {
+        "name": "Last successful AP poll"
+      },
+      "ssh_last_error": {
+        "name": "Last SSH error"
+      },
+      "ssh_interruptions_total": {
+        "name": "SSH interruptions total"
       }
     }
   }

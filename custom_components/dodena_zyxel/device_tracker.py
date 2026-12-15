@@ -1,4 +1,4 @@
-from homeassistant.components.device_tracker.config_entry import ScannerEntity
+from homeassistant.components.device_tracker import ScannerEntity
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from .const import DOMAIN
 from .tracker_group import TRACKER_INFO

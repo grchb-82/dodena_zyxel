@@ -1,3 +1,11 @@
+## 0.2.7
+
+- Recover from transient SSH transport errors by replaying a complete known read-only command batch once on a newly verified session.
+- Renew SSH sessions after 25 minutes and retain synchronized sessions after ordinary CLI command rejections.
+- Discard mixed-session traffic samples and reset rate baselines at SSH session boundaries.
+- Use the current Home Assistant device registry collection and ScannerEntity import; ignore malformed registry identifiers during name resolution.
+- Add five AP connection-health sensors and a central transport-error counter.
+
 ## 0.2.6
 
 - Added persistent first-detection sensors with device name, timestamp, MAC address, initial IPv4 address and access point.

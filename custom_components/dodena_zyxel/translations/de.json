@@ -103,6 +103,24 @@
       },
       "new_clients_7d": {
         "name": "Neue WLAN-Geräte (7 Tage)"
+      },
+      "ssh_status": {
+        "name": "SSH-Verbindungsstatus"
+      },
+      "ssh_interruptions": {
+        "name": "SSH-Verbindungsabbrüche"
+      },
+      "ssh_reconnections": {
+        "name": "Erfolgreiche SSH-Wiederverbindungen"
+      },
+      "ssh_last_success": {
+        "name": "Letzte erfolgreiche AP-Abfrage"
+      },
+      "ssh_last_error": {
+        "name": "Letzter SSH-Fehler"
+      },
+      "ssh_interruptions_total": {
+        "name": "SSH-Verbindungsabbrüche gesamt"
       }
     }
   }

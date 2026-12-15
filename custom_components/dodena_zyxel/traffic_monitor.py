@@ -26,7 +26,7 @@ class TrafficMonitor:
                 continue
             self.last[mac] = stamp
             # AID and association timestamp also detect same-AP reconnects.
-            identity = (c['ap_id'], slot, row['aid'], station.get('Time'))
+            identity = (c['ap_id'], slot, row['aid'], station.get('Time'), ap.data.get('ssh_generation'))
             old = self.base.get(mac)
             self.base[mac] = (identity, stamp, row['tx'], row['rx'], ap.data.get('uptime'), ap.data.get('eth_uptime'))
             values = {'tx_rate': row['tx_rate'], 'rx_rate': row['rx_rate']}

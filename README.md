@@ -1,4 +1,4 @@
-# DODENA Zyxel 0.2.6
+# DODENA Zyxel 0.2.7
 
 Lokale, lesende Multi-AP-Integration für Zyxel NWA50AX im Nebula-Base-Modus. Home Assistant Core 2026.11 oder neuer. Keine Cloud-API erforderlich. Keine offizielle Zyxel-Integration.
 
@@ -35,6 +35,12 @@ Den Ordner `custom_components/dodena_zyxel` vollständig nach `/config/custom_co
 ## Neue WLAN-Geräte
 
 Sieben Sensoren in der Zentrale zeigen Name, Zeitpunkt, MAC, IPv4 und AP der letzten Ersterkennung sowie die Anzahl neuer MAC-Adressen in den letzten 24 Stunden und sieben Tagen. Die Erfassung beginnt mit v0.2.6. Bereits inventarisierte oder registrierte Tracker sowie Geräte der initialen vollständigen Bestandsaufnahme gelten nicht als neu. Alte Ersterkennungen werden nicht rückwirkend rekonstruiert. IP und AP bleiben die Werte zum Erkennungszeitpunkt; Namen können später ergänzt werden. Zufällige/private MAC-Adressen können als neue Geräte erscheinen. Die Werte sind für HA-Automationen verfügbar.
+
+## SSH-Verbindungsdiagnose
+
+Die SSH-Sitzungen werden nach maximal 25 Minuten bei der nächsten Befehlsgruppe erneuert. Bei einem vorübergehenden Transportfehler wird eine bekannte lesende Befehlsgruppe einmal vollständig auf einer neuen, hostschlüsselgeprüften Sitzung wiederholt. Bei einem dauerhaft fehlgeschlagenen Abruf steigt das Abrufintervall begrenzt an. Authentifizierungs- und Hostschlüsselfehler werden nicht unmittelbar wiederholt. Ein gültiger CLI-Prompt nach einem abgelehnten Befehl erfordert keine neue Sitzung.
+
+Fünf Diagnose-Sensoren pro AP zeigen den SSH-Status, die Anzahl der Transportfehler, erfolgreiche Wiederverbindungen, den letzten erfolgreichen AP-Abruf und den letzten SSH-Fehlertyp. Der zentrale Sensor summiert die Transportfehler der geladenen APs. Die Zähler gelten seit dem Laden des jeweiligen APs und sind nicht persistent; planmäßige Sitzungserneuerungen zählen nicht als Abbruch. Der Status wird beim Abruf aktualisiert. Zeitüberschreitungen und fehlgeschlagene Transport-Verbindungsaufbauten zählen ebenfalls. Bei einer Messgrenze zwischen SSH-Sitzungen werden Durchsatzintervalle vorsichtshalber verworfen; dadurch kann ein Teil des Datenvolumens fehlen.
 
 ## Funktionen und Grenzen
 

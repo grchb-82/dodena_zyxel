@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from .const import DOMAIN
 from .dns_resolver import reverse_ptr, local_ip
 from .name_cache import NameCache
+from .registry_access import device_entries, pairs
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -60,9 +61,9 @@ def registry_names(hass):
         name = clean(value, filter_generic=priority >= 2)
         if mac and name:
             choices.setdefault(mac, []).append((priority, name))
-    for d in devices.devices.values():
-        macs = {mac_key(v) for k,v in d.connections if k == 'mac'}
-        macs.update(mac_key(v) for k,v in d.identifiers if k == DOMAIN)
+    for d in device_entries(devices):
+        macs = {mac_key(v) for k,v in pairs(d.connections) if k == 'mac'}
+        macs.update(mac_key(v) for k,v in pairs(d.identifiers) if k == DOMAIN)
         macs.discard(None)
         if len(macs) != 1:
             continue
@@ -71,7 +72,7 @@ def registry_names(hass):
         # Do not recycle our own generated names as authoritative sources.
         owner = getattr(d, 'config_entry_id', None)
         legacy_owned = owner is None and bool(set(getattr(d, 'config_entries', ()) or ()) & owned)
-        if owner not in owned and not legacy_owned and not any(k == DOMAIN for k, _ in d.identifiers):
+        if owner not in owned and not legacy_owned and not any(k == DOMAIN for k, _ in pairs(d.identifiers)):
             offer(mac, 2, getattr(d, 'name', None))
     for e in entities.entities.values():
         if not e.entity_id.startswith('device_tracker.'):

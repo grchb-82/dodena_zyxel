@@ -1,6 +1,7 @@
 """Migrate shared entities without changing their IDs."""
 from .const import DOMAIN
 from .network import tracker_mac
+from .registry_access import device_entries
 
 def migrate_entities(hass,entry,hub):
     """Keep entity IDs, names and settings while moving shared entities."""
@@ -28,7 +29,7 @@ def inspect_legacy_network(hass, entry):
     entities = er.async_get(hass)
     owned = {e.entry_id for e in hass.config_entries.async_entries(DOMAIN)
              if not e.data.get('central')}
-    for device in devices.devices.values():
+    for device in device_entries(devices):
         if (device.config_entry_id in owned
                 and device.name == 'DODENA Zyxel – Netzwerk'
                 and (DOMAIN, NETWORK_ID) in device.identifiers):

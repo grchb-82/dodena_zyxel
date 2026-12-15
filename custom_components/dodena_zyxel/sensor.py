@@ -23,18 +23,19 @@ class Sensor(Base,SensorEntity):
     def native_value(self): return self.coordinator.data.get(self.key)
 
 async def async_setup_entry(hass,entry,async_add_entities):
+    from .connection_diagnostics import ap_sensors, central_sensors
     hub=hass.data[DOMAIN]
     if entry.data.get('central'):
         from .name_diagnostics import sensors as name_sensors
         from .client_discovery import sensors as discovery_sensors
         async_add_entities([NetworkSensor(hub,*s) for s in NETWORK_SPECS] +
                            [CompactNetworkSensor(hub,*s) for s in NETWORK_SPECS if s[2] in FORMATTED_UNITS] +
-                           name_sensors(hub) + discovery_sensors(hub))
+                           name_sensors(hub) + discovery_sensors(hub) + central_sensors(hub))
         from .traffic_sensor import setup as setup_traffic_sensors
         await setup_traffic_sensors(hass,entry,async_add_entities)
     else:
         ap=hub.aps[entry.entry_id]
-        async_add_entities([Sensor(ap,*s) for s in specs()] + [APClients(hub,ap)] +
+        async_add_entities([Sensor(ap,*s) for s in specs()] + [APClients(hub,ap)] + ap_sensors(ap) +
                            [CompactAPSensor(ap,*s) for s in specs() if s[2] in FORMATTED_UNITS])
 
 
